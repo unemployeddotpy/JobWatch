@@ -2,9 +2,9 @@ from bs4 import BeautifulSoup
 
 
 HTML_FILE="sagemcom_sample.html"
-JOB_CARD_SELECTOR=".offer-card"
-TITLE_SELECTOR = "h3"
-LINK_SELECTOR = "a"
+JOB_CARD_SELECTOR = ".ts-offer-card"    
+TITLE_SELECTOR = "h3.ts-offer-card__title"   
+LINK_SELECTOR = "a.ts-offer-card__title-link"
 
 
 def parse_jobs(html:str) -> list[dict]:
