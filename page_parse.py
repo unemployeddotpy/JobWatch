@@ -1,13 +1,15 @@
 from bs4 import BeautifulSoup
-
+from jobs import Job
 
 HTML_FILE="sagemcom_sample.html"
+
 JOB_CARD_SELECTOR = ".ts-offer-card"    
 TITLE_SELECTOR = "h3.ts-offer-card__title"   
 LINK_SELECTOR = "a.ts-offer-card__title-link"
+COMPANY_NAME = "Sagemcom"
 
 
-def parse_jobs(html:str) -> list[dict]:
+def parse_jobs(html:str) -> list[Job]:
 	soup = BeautifulSoup(html,"html.parser")
 	jobs: list[dict]= []
 	
@@ -23,9 +25,17 @@ def parse_jobs(html:str) -> list[dict]:
 		# If the site uses relative links, prefix them with the base URL
 		if url.startswith("/"):
 			url="https://careers-tunisia.sagemcom.com"+ url
-			
-		jobs.append({"title": title,"url": url})
+		#Old code <---->	
+		#jobs.append({"title": title,"url": url})
 		
+		#New code
+		jobs.append(
+			Job(
+				company= COMPANY_NAME,
+				title= title,
+				url= url
+			)
+		)
 	return jobs
 	
 def main():
@@ -35,9 +45,9 @@ def main():
 	jobs=parse_jobs(html)
 	print(f"Parsed {len(jobs)} Jobs from {HTML_FILE}\n")
 	
-	for job in jobs[:10]:
-		print(f"{job['title']}")
-		print(f"{job['url']}")
+	for job in jobs:
+		print(job.title)
+		print(job.url)
 		print()
 		
 		
