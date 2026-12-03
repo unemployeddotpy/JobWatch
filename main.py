@@ -1,13 +1,28 @@
-import httpx 
+from database import init_db, save_job, count_jobs
+from scrapers.sagemcom import fetch_jobs
 
 
-URL = "https://careers-tunisia.sagemcom.com/offre-de-emploi/liste-toutes-offres.aspx"
+
+from database import init_db, save_job, count_jobs
+from scrapers.sagemcom import fetch_jobs
+
+
 def main():
-	response = httpx.get(URL, timeout=20.0, follow_redirects=True)
-	print(f"Status code :{response.status_code}")
-	print(f"Content length :{len(response.text)}")
-	print(f"Offres :{response.text[:500]}")
-	
-	
+    init_db()
+    print(f"Jobs in the DB Before: {count_jobs()}")
+
+    print("Fetching Sagemcom...")
+    jobs = fetch_jobs()
+    print(f"Fetched {len(jobs)} Jobs")
+
+    new_jobs = 0
+    for job in jobs:
+        if save_job(job):
+            new_jobs += 1
+
+    print(f"Saved {new_jobs} new jobs")
+    print(f"Jobs in database after this run: {count_jobs()}")
+
 if __name__ == "__main__":
-	main()
+    main()
+
