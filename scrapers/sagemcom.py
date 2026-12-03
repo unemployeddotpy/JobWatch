@@ -27,7 +27,7 @@ def fetch_jobs() -> list[Job]:
 			continue
 			
 		title = title_element.get_text(strip=True)
-		url = link_element.get_text("href", "")
+		url = link_element.get("href", "")
 		if url.startswith("/"):
 			url = BASE_URL + url
 		jobs.append(Job(company=COMPANY_NAME,title=title,url=url))
